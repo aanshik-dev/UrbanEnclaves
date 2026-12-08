@@ -34,13 +34,13 @@ export default function Register() {
   const navigate = useNavigate();
 
   const [formData, setFormData] = useState({
-    fullName: "Aanshik Singh",
-    email: "techansiksinghtomar@gmail.com",
-    phone: "8822630829",
-    city: "Gwalior",
-    area: "Adityapuram",
-    pincode: "474569",
-    password: "password123",
+    fullName: "David Warner",
+    email: "email@example.com",
+    phone: "9988998899",
+    city: "Mumbai",
+    area: "Andheri East",
+    pincode: "400069",
+    password: "password",
     username: "",
   });
 
