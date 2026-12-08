@@ -1,21 +1,24 @@
 import axios from "axios";
 
+const BASE_URL = (import.meta.env.VITE_API_URL || "http://localhost:8080").replace(/\/+$/, "");
+
 const API = axios.create({
-  baseURL: "http://localhost:8080",
+  baseURL: BASE_URL,
 });
 
 // --- REQUEST INTERCEPTOR ---
 API.interceptors.request.use(
   (config) => {
     const token = localStorage.getItem("token");
-    const isAuthRequest = config.url.includes("/auth/login") || config.url.includes("/auth/signup");
+    const isAuthRequest =
+      config.url.includes("/auth/login") || config.url.includes("/auth/signup");
 
     if (token && !isAuthRequest) {
       config.headers.Authorization = `Bearer ${token}`;
     }
     return config;
   },
-  (error) => Promise.reject(error)
+  (error) => Promise.reject(error),
 );
 
 // --- RESPONSE INTERCEPTOR ---
@@ -29,7 +32,8 @@ API.interceptors.response.use(
     // Detect expiration based on your specific Backend message
     const isExpiredError =
       status === 401 ||
-      (status === 500 && responseData?.error?.message === "Token expired or invalid");
+      (status === 500 &&
+        responseData?.error?.message === "Token expired or invalid");
 
     if (isExpiredError && !originalRequest._retry) {
       originalRequest._retry = true;
@@ -41,8 +45,8 @@ API.interceptors.response.use(
         console.log("🔄 Token expired. Attempting silent refresh...");
 
         // Call /auth/refresh using standard axios to avoid interceptor recursion
-        const res = await axios.post("http://localhost:8080/auth/refresh", {
-          refreshToken: refreshToken // Key must match your RefreshTokenRequestDTO
+        const res = await axios.post(`${BASE_URL}/auth/refresh`, {
+          refreshToken: refreshToken, // Key must match your RefreshTokenRequestDTO
         });
 
         const { jwt, refresh } = res.data.data;
@@ -53,7 +57,6 @@ API.interceptors.response.use(
         // Retry the original request with the new JWT
         originalRequest.headers.Authorization = `Bearer ${jwt}`;
         return axios(originalRequest);
-
       } catch (refreshErr) {
         console.error("❌ Refresh failed. Session expired.");
         localStorage.clear();
@@ -63,7 +66,7 @@ API.interceptors.response.use(
     }
 
     return Promise.reject(error);
-  }
+  },
 );
 
 export default API;

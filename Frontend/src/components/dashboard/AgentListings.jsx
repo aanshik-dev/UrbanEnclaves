@@ -29,15 +29,6 @@ const FALLBACK_IMAGES = [
   "https://images.unsplash.com/photo-1512915922686-57c11dde9b6b?q=80&w=2073&auto=format&fit=crop",
   "https://images.unsplash.com/photo-1448630360428-65456885c650?q=80&w=2067&auto=format&fit=crop",
   "https://images.unsplash.com/photo-1493663284031-b7e3aefcae8e?q=80&w=2070&auto=format&fit=crop",
-  "https://img.collegepravesh.com/2018/12/IIIT-Guwahati.jpg",
-  "https://img.collegepravesh.com/2018/12/IIIT-Guwahati.jpg",
-  "https://img.collegepravesh.com/2018/12/IIIT-Guwahati.jpg",
-  "https://img.collegepravesh.com/2018/12/IIIT-Guwahati.jpg",
-  "https://img.collegepravesh.com/2018/12/IIIT-Guwahati.jpg",
-  "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR78_uYwLxHr3wdtkSlldhkgW8JnLkUPvMmsA&s",
-  "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR78_uYwLxHr3wdtkSlldhkgW8JnLkUPvMmsA&s",
-  "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR78_uYwLxHr3wdtkSlldhkgW8JnLkUPvMmsA&s",
-  "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR78_uYwLxHr3wdtkSlldhkgW8JnLkUPvMmsA&s",
 ];
 
 const getRandomImages = () => {
@@ -261,9 +252,9 @@ export default function AgentListings() {
 
       <div className="flex-1 flex gap-6 min-h-0">
         {/* Left Sidebar */}
-        <div className="w-[380px] flex flex-col gap-3 min-h-0">
+        <div className="w-95 flex flex-col gap-3 min-h-0">
           {/* Search + Filter controls above the list */}
-          <div className="flex items-center gap-2 flex-shrink-0">
+          <div className="flex items-center gap-2 shrink-0">
             <div className="relative group flex-1">
               <Search
                 className="absolute left-3 top-1/2 -translate-y-1/2 text-zinc-500 group-focus-within:text-orange-500 transition-colors"
@@ -280,7 +271,7 @@ export default function AgentListings() {
             <button
               ref={filterBtnRef}
               onClick={() => setShowFilters(!showFilters)}
-              className={`relative flex items-center gap-2 px-3 py-2 rounded-xl border transition-all font-bold text-xs flex-shrink-0 ${
+              className={`relative flex items-center gap-2 px-3 py-2 rounded-xl border transition-all font-bold text-xs shrink-0 ${
                 showFilters || activeFilterCount > 0
                   ? "bg-orange-500 border-orange-500 text-white shadow-lg shadow-orange-500/20"
                   : "bg-zinc-900 border-zinc-800 text-zinc-400 hover:border-orange-500/50 hover:text-white"
@@ -297,7 +288,7 @@ export default function AgentListings() {
           </div>
 
           {/* Results count */}
-          <div className="flex items-center justify-between flex-shrink-0">
+          <div className="flex items-center justify-between shrink-0">
             <span className="text-zinc-500 text-[10px] font-bold uppercase tracking-widest">
               {filteredProperties.length} listing
               {filteredProperties.length !== 1 ? "s" : ""}
@@ -332,7 +323,7 @@ export default function AgentListings() {
                   }`}
                 >
                   <div className="flex gap-3">
-                    <div className="w-20 h-20 rounded-xl overflow-hidden flex-shrink-0">
+                    <div className="w-20 h-20 rounded-xl overflow-hidden shrink-0">
                       <img
                         src={token.images[0]}
                         alt={token.property.propertyId}
@@ -381,8 +372,8 @@ export default function AgentListings() {
 
         {/* Property Details Preview */}
         {selectedProperty && (
-          <div className="flex-1 bg-zinc-900/50 border border-zinc-800 rounded-[2rem] overflow-y-auto scrollbar-hide flex flex-col relative backdrop-blur-sm">
-            <div className="h-[350px] min-h-[350px] relative group">
+          <div className="flex-1 bg-zinc-900/50 border border-zinc-800 rounded-4xl overflow-y-auto scrollbar-hide flex flex-col relative backdrop-blur-sm">
+            <div className="h-87.5 min-h-87.5 relative group">
               <PropertyCarousel
                 images={selectedProperty.images}
                 title={selectedProperty.property.houseNo}
@@ -585,7 +576,7 @@ export default function AgentListings() {
                   <div className="p-5 bg-zinc-800/20 rounded-2xl border border-zinc-800/50">
                     <div className="flex items-center gap-3 mb-4">
                       {/* Avatar with Profile Image Support */}
-                      <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-orange-500 to-orange-600 flex items-center justify-center text-white text-lg font-bold shadow-lg shadow-orange-500/20 overflow-hidden">
+                      <div className="w-12 h-12 rounded-xl bg-linear-to-br from-orange-500 to-orange-600 flex items-center justify-center text-white text-lg font-bold shadow-lg shadow-orange-500/20 overflow-hidden">
                         {selectedProperty.owner?.profileUrl ? (
                           <img
                             src={selectedProperty.owner.profileUrl}
