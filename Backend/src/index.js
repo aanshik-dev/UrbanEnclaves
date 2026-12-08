@@ -30,23 +30,14 @@ const configuredOrigins = process.env.FRONTEND_URL
   ? process.env.FRONTEND_URL.split(",").map(normalizeOrigin).filter(Boolean)
   : [];
 const allowedOrigins = [
-  ...new Set([
-    ...configuredOrigins,
-    "https://urban-enclaves.vercel.app",
-    "http://localhost:5173",
-  ]),
+  ...new Set([...configuredOrigins, "http://localhost:5173"]),
 ];
 
 app.use(
   cors({
-    origin: (origin, callback) => {
-      if (!origin || allowedOrigins.includes(normalizeOrigin(origin))) {
-        return callback(null, true);
-      }
-      return callback(new Error(`CORS blocked for origin: ${origin}`));
-    },
+    origin: allowedOrigins,
     methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
-    allowedHeaders: ["Content-Type", "Authorization"],
+    allowedHeaders: "*",
     credentials: true,
   }),
 );
@@ -86,10 +77,6 @@ app.use((err, _req, res, _next) => {
 
 const PORT = process.env.PORT || 8080;
 
-if (!process.env.VERCEL) {
-  app.listen(PORT, () => {
-    console.log(`Server is running at port ${PORT}`);
-  });
-}
-
-export default app;
+app.listen(PORT, () => {
+  console.log(`Server is running at port ${PORT}`);
+});
